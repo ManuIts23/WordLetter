@@ -24,17 +24,48 @@ namespace WordLetter
                 letters[i] = (char)rnd.Next('A', 'Z' + 1);
             }
         }
-
-        public bool ControlWord(string word)
+        public void NewWord()
         {
-            foreach(char letter in word)
+            for(int i=0;i<letters.Length;i++)
             {
-                if(!letters.Contains(letter))
+                letters[i] = (char)rnd.Next('A', 'Z' + 1);
+            }
+        }
+        private bool Controll(string word)
+        {
+            string[] diz= File.ReadAllLines("Dizionario.txt");
+
+            for(int i = 0; i < diz.Length; i++)
+            {
+                if (!diz[i].Equals(word.ToLower()))
                 {
                     return false;
                 }
             }
             return true;
+        }
+        public bool ControlWord(string word)
+        {
+            bool result = Controll(word);
+            if (result)
+            {
+                result = true;
+
+            for(int i = 0; i < word.Length&&result; i++)
+                {
+                    result = false;
+                    for(int j = 0; j < letters.Length&&!result; j++)
+                    {
+                        if (word[i] == letters[j])
+                        {
+                            result=true;
+                        }
+                    }
+                }   
+
+            return result;
+            }
+            else return result;
         }
 
         public override string ToString()
