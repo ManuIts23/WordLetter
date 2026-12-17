@@ -18,7 +18,7 @@ namespace WordLetter
         public Word()
         {
             rnd = new Random();
-            letters = new char[5];
+            letters = new char[6];
             for(int i=0;i<letters.Length;i++)
             {
                 letters[i] = (char)rnd.Next('A', 'Z' + 1);
@@ -37,5 +37,14 @@ namespace WordLetter
             return true;
         }
 
+        public override string ToString()
+        {
+            string result = "";
+            for(int i=0;i<letters.Length;i++)
+            {
+                result += letters[i];
+            }
+            return result;
+        }
     }
 }

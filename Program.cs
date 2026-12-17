@@ -12,7 +12,7 @@ namespace WordLetter
         {
             Console.WriteLine("WordLetter");
             Word word = new Word();
-            Console.WriteLine($"Generated word: {new string(word.Letters)}");
+            Console.WriteLine($"Generated word: {word.ToString()}");
         }
     }
 }
