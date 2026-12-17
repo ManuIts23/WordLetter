@@ -1,0 +1,2 @@
+ID problema,Descrizione,Stato,Gravità,Punti della storia,Percorso progetto,Tipologia di posizione,PERCORSO,Riga,Colonna,ID evento imprevisto,Collegamento alla Guida,Nome dell'assembly,Versione assembly,Chiave pubblica dell'assembly,Frammento
+Project.0002,È necessario modificare i framework di destinazione del progetto,Active,Mandatory,1,WordLetter.csproj,File,WordLetter.csproj,,,,,,,,Framework di destinazione corrente: net8.0 Framework di destinazione consigliato: net10.0

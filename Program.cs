@@ -10,7 +10,9 @@ namespace WordLetter
     {
         static void Main(string[] args)
         {
-            
+            Console.WriteLine("WordLetter");
+            Word word = new Word();
+            Console.WriteLine($"Generated word: {new string(word.Letters)}");
         }
     }
 }
