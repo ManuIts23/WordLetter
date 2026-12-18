@@ -52,26 +52,22 @@ namespace WordLetter
         }
         public bool ControlWord(string word)
         {
-            bool result = Controll(word);
-            if (result)
+           if(word=="") return false;
+
+           word=word.ToUpper();
+
+           string disp=new string(letters);
+
+           for(int i = 0; i < word.Length; i++)
             {
-                result = true;
-
-            for(int i = 0; i < word.Length&&result; i++)
-                {
-                    result = false;
-                    for(int j = 0; j < letters.Length&&!result; j++)
-                    {
-                        if (word[i].ToString().ToUpper() == letters[j].ToString())
-                        {
-                            result=true;
-                        }
-                    }
-                }   
-
-            return result;
+                int pos= disp.IndexOf(word[i]);
+                if(pos==-1) return false;
+                disp=disp.Remove(pos,1);
             }
-            else return result;
+
+            if(Controll(word)) return true;
+
+            return false;
         }
 
         public override string ToString()
