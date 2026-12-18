@@ -69,7 +69,7 @@ namespace WordLetter
             Console.WriteLine();
             Console.WriteLine("=== CLASSIFICA ===");
 
-            if (!File.Exists("Record.txt")
+            if (!File.Exists("Record.txt"))
             {
                 Console.WriteLine("Nessun record trovato");
                 return;
