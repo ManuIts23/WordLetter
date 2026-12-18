@@ -27,7 +27,7 @@ namespace WordLetter
         public void NewWord()
         {
             string vocali= "AEIOU";
-            string consonanti="BCDFGLMNPRSVZ";
+            string consonanti="BCDFGLMNPRSTVZ";
 
        
             for(int i=0;i<letters.Length;i++)

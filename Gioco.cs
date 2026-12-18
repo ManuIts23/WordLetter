@@ -17,12 +17,15 @@ namespace WordLetter
         private int turn;
         public int Turn{get{return turn;}}
         public const int TurniTotali=10;
+        private bool skip;
+        public bool Skip{get{return skip;}set{skip=value;}}
 
         public Gioco()
         {
-            score=0;
-            scoreWord=0;
+            Score=0;
+            ScoreWord=0;
             turn=0;
+            skip=true;
             word=new Word();
         }
         public bool Finish()
@@ -51,10 +54,10 @@ namespace WordLetter
             }
             else
             {
+                
                 score -=5;
                 if(score<0) score =0;
             }
-
 
             turn++;
             NewWord();
