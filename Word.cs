@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace WordLetter
 {
@@ -14,27 +15,32 @@ namespace WordLetter
             get{return letters;}
         }
         Random rnd;
+        string[] diz;
 
         public Word()
         {
             rnd = new Random();
             letters = new char[6];
-            for(int i=0;i<letters.Length;i++)
-            {
-                letters[i] = (char)rnd.Next('A', 'Z' + 1);
-            }
+            diz= File.ReadAllLines("Dizionario.txt");
+            NewWord();
         }
         public void NewWord()
         {
+            string vocali= "AEIOU";
+            string consonanti="BCDFGHJKLMNPQRSTVWXYZ";
+
+       
             for(int i=0;i<letters.Length;i++)
             {
-                letters[i] = (char)rnd.Next('A', 'Z' + 1);
+                if(i==0||i==4||rnd.Next(100)<25)
+                       letters[i] = vocali[rnd.Next(vocali.Length)];
+                else 
+                     letters[i] = consonanti[rnd.Next(consonanti.Length)];
+             
             }
         }
         private bool Controll(string word)
         {
-            string[] diz= File.ReadAllLines("Dizionario.txt");
-
             for(int i = 0; i < diz.Length; i++)
             {
                 if (!diz[i].Equals(word.ToLower()))
@@ -56,7 +62,7 @@ namespace WordLetter
                     result = false;
                     for(int j = 0; j < letters.Length&&!result; j++)
                     {
-                        if (word[i] == letters[j])
+                        if (word[i].ToString().ToUpper() == letters[j].ToString())
                         {
                             result=true;
                         }

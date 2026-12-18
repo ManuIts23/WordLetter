@@ -10,10 +10,34 @@ namespace WordLetter
     {
         static void Main(string[] args)
         {
+            Gioco gioco = new Gioco();
             Console.WriteLine("WordLetter");
-            Word word = new Word();
-            Console.WriteLine($"Generated word: {word.ToString()}");
+
+            while (!gioco.Finish())
+            {
+                Console.WriteLine();
+                Console.WriteLine($"Turno {gioco.Turn +1} /10");
+                Console.WriteLine($"Lettere: {gioco.Word}");
+                Console.Write("Inserisci parola: ");
+                string parola=Console.ReadLine() ?? "";
+
+                if(gioco.Game(parola))
+                {
+                    Console.WriteLine("GIUSTO");
+                }
+                else
+                {
+                    Console.WriteLine("SBAGLIATA -5");
+                }
+                
+                Console.WriteLine($"Punti: {gioco.Score}");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Parole trovate: {gioco.ScoreWord}");
+            Console.WriteLine($"Punteggio finale {gioco.Score}");
+            Console.ReadLine();
+            
         }
     }
 }
-

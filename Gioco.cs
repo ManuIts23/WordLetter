@@ -15,6 +15,7 @@ namespace WordLetter
         private Word word;
         public string Word{get{return word.ToString();}}
         private int turn;
+        public int Turn{get{return turn;}}
 
         public Gioco()
         {
@@ -22,6 +23,10 @@ namespace WordLetter
             scoreWord=0;
             turn=0;
             word=new Word();
+        }
+        public bool Finish()
+        {
+            return turn>=10;
         }
 
         public void AddScore(int n)
@@ -32,18 +37,25 @@ namespace WordLetter
         {
             word.NewWord();
         }
-        public void Game(string w)
+        public bool Game(string w)
         {
-            if (word.ControlWord(w))
+            bool correct = word.ControlWord(w);
+
+            if (correct)
             {
                  AddScore(w.Length);
                  scoreWord++;
             }
-            else AddScore(-5);
+            else
+            {
+                score -=5;
+                if(score<0) score =0;
+            }
 
 
             turn++;
             NewWord();
+            return correct;
         }
     }
 }
