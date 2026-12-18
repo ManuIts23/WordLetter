@@ -11,7 +11,7 @@ namespace WordLetter
         static void Main(string[] args)
         {
             Gioco gioco = new Gioco();
-            Console.WriteLine("WordLetter");
+            Titolo();
 
             while (!gioco.Finish())
             {
@@ -38,6 +38,12 @@ namespace WordLetter
             Console.WriteLine($"Punteggio finale {gioco.Score}");
             Console.ReadLine();
             
+        }
+        static void Titolo()
+        {
+            Console.WriteLine("╔════════════════════════╗");
+            Console.WriteLine("║       WORDLETTER       ║");
+            Console.WriteLine("╚════════════════════════╝");
         }
     }
 }
