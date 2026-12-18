@@ -16,6 +16,7 @@ namespace WordLetter
         public string Word{get{return word.ToString();}}
         private int turn;
         public int Turn{get{return turn;}}
+        public const int TurniTotali=10;
 
         public Gioco()
         {
@@ -26,7 +27,7 @@ namespace WordLetter
         }
         public bool Finish()
         {
-            return turn>=10;
+            return turn>=TurniTotali;
         }
 
         public void AddScore(int n)
@@ -39,11 +40,13 @@ namespace WordLetter
         }
         public bool Game(string w)
         {
+            w=w.Trim();
             bool correct = word.ControlWord(w);
 
             if (correct)
             {
                  AddScore(w.Length);
+                 if(w.Length>=5)AddScore(3);
                  scoreWord++;
             }
             else

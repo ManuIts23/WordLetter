@@ -16,7 +16,7 @@ namespace WordLetter
             while (!gioco.Finish())
             {
                 Console.WriteLine();
-                Console.WriteLine($"Turno {gioco.Turn +1} /10");
+                Console.WriteLine($"Turno {gioco.Turn +1} /{Gioco.TurniTotali}");
                 Console.WriteLine($"Lettere: {gioco.Word}");
                 Console.Write("Inserisci parola: ");
                 string parola=Console.ReadLine() ?? "";

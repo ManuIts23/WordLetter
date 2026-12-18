@@ -27,7 +27,7 @@ namespace WordLetter
         public void NewWord()
         {
             string vocali= "AEIOU";
-            string consonanti="BCDFGHJKLMNPQRSTVWXYZ";
+            string consonanti="BCDFGLMNPRSVZ";
 
        
             for(int i=0;i<letters.Length;i++)
@@ -43,12 +43,12 @@ namespace WordLetter
         {
             for(int i = 0; i < diz.Length; i++)
             {
-                if (!diz[i].Equals(word.ToLower()))
+                if (diz[i].Trim().ToLower()==word.ToLower())
                 {
-                    return false;
+                    return true;
                 }
             }
-            return true;
+            return false;
         }
         public bool ControlWord(string word)
         {
