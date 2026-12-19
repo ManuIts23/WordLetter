@@ -1,6 +1,6 @@
 # WordLetter
 WordLetter è un gioco console fatto in C# in cui ci sono 10 turni, ed ad ogni turno ti vengono date 6 lettere. Lo scopo del gioco e formare più parole possibili con le lettere date
-
+![ScreenShot di una partita](<Immagine Start.png>) 
 ## Perchè lho fatto
 Nasce come passatempo per allegegrire queste giornate invernali, questo sarà la base del mio percorso verso l'informatica
 
