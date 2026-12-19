@@ -11,7 +11,7 @@ Nasce come passatempo per allegegrire queste giornate invernali, questo sarà la
 - Alla fine dei 10 turni il gioco ti chiedere il tuo nome per inserirlo nella classifica, si vede fino alla top 5
 
 ## Coding
--C# / .NET
+-C# / .NET 8.0
 -Console
 -File di testo
 
