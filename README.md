@@ -33,3 +33,39 @@ dotnet run
 
 ## Uso AI
 L'AI è stata utilizzata per fare un dubugging veloce e per dare suggerimenti per come ampliare il gioco
+
+## English Version
+WordLetter is a console game written in C#. It has 10 rounds, and at each round you are given 6 letters. The goal of the game is to form as many words as possible using the given letters.
+
+### Why I made it
+It started as a pastime to brighten up these winter days, and it will be the foundation of my journey into computer science.
+
+### How it works
+- 10 rounds and 6 random letters per round (2 vowels are guaranteed)
+- Words are validated by checking whether they are present in the `Dizionario.txt` file, which contains a fairly comprehensive collection of Italian dictionary words
+- If you enter an incorrect word, you lose 5 points, but you have one automatic `SKIP` that can be used once
+- At the end of the 10 rounds, the game asks for your name and adds it to the leaderboard, which shows the top 5 players
+
+### Coding
+- C# / .NET 8.0
+- Console
+- Text files
+
+### Problems
+While creating this project, I initially felt a little lost because I had always programmed in Visual Studio, but apart from that, I did not find difficulties significant enough to mention.
+
+### How to run it
+1. Clone the repository
+```sh
+git clone https://github.com/ManuIts23/WordLetter.git && cd WordLetter
+```
+
+2. Make sure the `Dizionario.txt` file is inside the project folder
+
+3. Start the game
+```sh
+dotnet run
+```
+
+### AI usage
+AI was used for quick debugging and to provide suggestions on how to expand the game.
